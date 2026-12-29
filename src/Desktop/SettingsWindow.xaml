@@ -1,0 +1,414 @@
+<Window x:Class="BandHeartRate.Desktop.SettingsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="BandHeartRate  设置" Icon="/BandHeartRate;component/Assets/Heart.ico"
+    Width="488" Height="724" WindowStartupLocation="CenterScreen"
+    ResizeMode="NoResize" Background="#F6F7F9" Foreground="#1A1F2B"
+    FontFamily="Microsoft YaHei UI" FontSize="13" UseLayoutRounding="True"
+    TextOptions.TextFormattingMode="Display">
+    <Window.Resources>
+        <SolidColorBrush x:Key="Accent" Color="#E92D56"/>
+        <SolidColorBrush x:Key="Muted" Color="#626B7B"/>
+        <Style TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="12,7"/>
+            <Setter Property="Foreground" Value="#222937"/>
+            <Setter Property="Background" Value="#EFF1F5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonSurface" Background="{TemplateBinding Background}"
+                                CornerRadius="7" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonSurface" Property="Background" Value="#E1E5EB"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonSurface" Property="Background" Value="#D3D9E1"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonSurface" Property="Opacity" Value=".45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="18,15"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+        </Style>
+        <ControlTemplate x:Key="Rail" TargetType="RepeatButton">
+            <Border Background="{TemplateBinding Background}" Height="4" CornerRadius="2"/>
+        </ControlTemplate>
+        <Style TargetType="Slider">
+            <Setter Property="IsMoveToPointEnabled" Value="True"/>
+            <Setter Property="IsSnapToTickEnabled" Value="True"/>
+            <Setter Property="TickFrequency" Value="1"/>
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid x:Name="SliderArea" Background="Transparent">
+                            <Track x:Name="PART_Track">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Background="{StaticResource Accent}" Template="{StaticResource Rail}"
+                                                  Command="Slider.DecreaseLarge"/>
+                                </Track.DecreaseRepeatButton>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Background="#E2E6ED" Template="{StaticResource Rail}"
+                                                  Command="Slider.IncreaseLarge"/>
+                                </Track.IncreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Width="18" Height="18">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Ellipse Fill="White" Stroke="{StaticResource Accent}" StrokeThickness="4"/>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="SliderArea" Property="Opacity" Value=".35"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="RadioButton">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Block" CornerRadius="8" Background="White" Padding="4,12" Margin="3,0">
+                            <ContentPresenter HorizontalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Block" Property="Background" Value="#FFE6EC"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter TargetName="Block" Property="Background" Value="{StaticResource Accent}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,6,14,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Padding" Value="9,6"/>
+            <Setter Property="MaxDropDownHeight" Value="260"/>
+        </Style>
+        <Style TargetType="TabItem">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="Line" BorderThickness="0,0,0,2" Background="Transparent" Padding="9,10">
+                            <ContentPresenter x:Name="TabLabel" ContentSource="Header" TextElement.Foreground="#51596A"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Line" Property="BorderBrush" Value="{StaticResource Accent}"/>
+                                <Setter TargetName="TabLabel" Property="TextElement.Foreground" Value="{StaticResource Accent}"/>
+                                <Setter TargetName="TabLabel" Property="TextElement.FontWeight" Value="SemiBold"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Border Padding="16" Background="#F6F7F9">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Border x:Name="LiveHeader" Style="{StaticResource Card}">
+            <StackPanel>
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" x:Name="ReconnectButton" VerticalAlignment="Center"
+                            Click="ReconnectClick" Content="重新连接"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/BandHeartRate;component/Assets/Heart.ico" Width="31" Height="31"
+                               Margin="0,3,9,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <TextBlock x:Name="Reading" FontFamily="Segoe UI" FontSize="42" FontWeight="Bold"/>
+                        <TextBlock Text="BPM" FontFamily="Segoe UI" FontWeight="SemiBold"
+                                   Foreground="{StaticResource Muted}" Margin="7,0,0,10" VerticalAlignment="Bottom"/>
+                    </StackPanel>
+                </DockPanel>
+                <TextBlock x:Name="Connection" Foreground="{StaticResource Muted}"
+                           TextWrapping="Wrap" MaxHeight="43" Margin="0,4,0,0"/>
+                <DockPanel x:Name="DeviceRow" Margin="0,8,0,0">
+                    <Button DockPanel.Dock="Right" Content="更换设备" Click="ForgetClick" Padding="9,4"
+                            ToolTip="清除已记住的地址，搜索附近的心率设备"/>
+                    <TextBlock x:Name="Address" FontFamily="Consolas" VerticalAlignment="Center"
+                               Foreground="{StaticResource Muted}"/>
+                </DockPanel>
+            </StackPanel>
+        </Border>
+        <UniformGrid x:Name="TemplatePicker" Grid.Row="1" Columns="4" Margin="-3,0,-3,5">
+            <RadioButton x:Name="DigitsMode" Content="纯数字"/>
+            <RadioButton x:Name="IconMode" Content="图标 + 数字"/>
+            <RadioButton x:Name="RingMode" Content="圆环"/>
+            <RadioButton x:Name="EcgMode" Content="ECG 波形"/>
+        </UniformGrid>
+        <TabControl x:Name="Tabs" Grid.Row="2" Background="Transparent" BorderThickness="0" Padding="0,10,0,0">
+            <TabItem Header="常用">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <DockPanel>
+                                    <ToggleButton x:Name="Simulate" DockPanel.Dock="Right" Cursor="Hand"
+                                                  AutomationProperties.Name="模拟心率">
+                                        <ToggleButton.Template>
+                                            <ControlTemplate TargetType="ToggleButton">
+                                                <Border x:Name="Switch" Width="40" Height="23" CornerRadius="12"
+                                                        Background="#B3BBC7" Padding="3">
+                                                    <Ellipse x:Name="Knob" Width="17" Height="17" Fill="White"
+                                                             HorizontalAlignment="Left"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsChecked" Value="True">
+                                                        <Setter TargetName="Switch" Property="Background" Value="{StaticResource Accent}"/>
+                                                        <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </ToggleButton.Template>
+                                    </ToggleButton>
+                                    <TextBlock FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Text="模拟心率"/>
+                                </DockPanel>
+                                <Slider x:Name="BpmSlider" Minimum="60" Maximum="180" Margin="0,10,0,0"
+                                        AutomationProperties.Name="模拟心率值" IsEnabled="{Binding IsChecked, ElementName=Simulate}"/>
+                                <Grid>
+                                    <TextBlock Text="60" Foreground="{StaticResource Muted}"/>
+                                    <TextBlock x:Name="BpmLabel" HorizontalAlignment="Center" FontWeight="SemiBold"/>
+                                    <TextBlock Text="180" HorizontalAlignment="Right" Foreground="{StaticResource Muted}"/>
+                                </Grid>
+                                <Border Height="1" Background="#EDF0F4" Margin="0,11"/>
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" x:Name="OpacityLabel" Foreground="{StaticResource Muted}"/>
+                                    <TextBlock Text="悬浮窗不透明度" FontWeight="SemiBold" FontSize="14"/>
+                                </DockPanel>
+                                <Slider x:Name="OpacitySlider" Minimum="10" Maximum="100" Margin="0,8,0,0"
+                                        AutomationProperties.Name="悬浮窗不透明度"/>
+                                <Border Height="1" Background="#EDF0F4" Margin="0,11"/>
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" x:Name="ScaleLabel" Foreground="{StaticResource Muted}"/>
+                                    <TextBlock Text="悬浮窗缩放" FontWeight="SemiBold" FontSize="14"/>
+                                </DockPanel>
+                                <Slider x:Name="ScaleSlider" Minimum="50" Maximum="300" Margin="0,8,0,0"
+                                        AutomationProperties.Name="悬浮窗缩放"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <DockPanel>
+                                    <Button x:Name="LockButton" Click="LockClick" Width="102" DockPanel.Dock="Right"/>
+                                    <TextBlock Text="Ctrl + Alt + L" FontFamily="Segoe UI" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                </DockPanel>
+                                <DockPanel Margin="0,9,0,0">
+                                    <Button x:Name="VisibilityButton" Click="VisibilityClick" Width="102" DockPanel.Dock="Right"/>
+                                    <TextBlock Text="Ctrl + Alt + H" FontFamily="Segoe UI" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                </DockPanel>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Foreground="{StaticResource Muted}" FontSize="12" HorizontalAlignment="Center"
+                                   Text="解锁后，可拖动悬浮窗移动、拖拽右下角手柄或滚轮缩放。"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="模板细节">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <WrapPanel>
+                                    <CheckBox x:Name="UnitToggle" Content="显示 BPM"/>
+                                    <CheckBox x:Name="PulseToggle" Content="随心跳缩放"/>
+                                    <CheckBox x:Name="StatsToggle" Content="显示 Max / Avg"/>
+                                </WrapPanel>
+                                <TextBlock x:Name="DigitsHint" Margin="0,10,0,0" Text="字重、描边和阴影可在「字体与颜色」中调整。" Foreground="{StaticResource Muted}"/>
+                                <StackPanel x:Name="IconPanel" Margin="0,11,0,0">
+                                    <DockPanel>
+                                        <ComboBox x:Name="SideSelect" DockPanel.Dock="Right" Width="140" AutomationProperties.Name="图标位置"/>
+                                        <TextBlock Text="图标位置" VerticalAlignment="Center"/>
+                                    </DockPanel>
+                                <DockPanel Margin="0,11,0,0">
+                                    <Button x:Name="ClearSymbol" DockPanel.Dock="Right" Content="清除" Margin="6,0,0,0"/>
+                                    <Button x:Name="PickSymbol" DockPanel.Dock="Right" Content="选择图标"/>
+                                    <TextBlock x:Name="SymbolName" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                </DockPanel>
+                                <DockPanel Margin="0,11,0,0">
+                                    <Button x:Name="ClearFrame" DockPanel.Dock="Right" Content="清除" Margin="6,0,0,0"/>
+                                    <Button x:Name="PickFrame" DockPanel.Dock="Right" Content="选择背景框"/>
+                                    <TextBlock x:Name="FrameName" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                </DockPanel>
+                                    <TextBlock Margin="0,12,0,0" Foreground="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap"
+                                        Text="支持本地 PNG、JPG 和 GIF。图片保留在原位置，背景框会适配当前布局。"/>
+                                </StackPanel>
+                                <StackPanel x:Name="RingPanel" Margin="0,10,0,0">
+                                    <TextBlock Text="圆环范围（BPM）" FontWeight="SemiBold"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                        <TextBlock Text="静息" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                        <TextBox x:Name="RestInput" Width="64" MaxLength="3" TextAlignment="Center" Padding="6,5" AutomationProperties.Name="静息心率"/>
+                                        <TextBlock Text="最大" Margin="24,0,10,0" VerticalAlignment="Center"/>
+                                        <TextBox x:Name="MaxInput" Width="64" MaxLength="3" TextAlignment="Center" Padding="6,5" AutomationProperties.Name="最大心率"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="RangeError" Foreground="#B32043" Margin="0,8,0,0" Text="请输入 0–999 内的整数，最大值须高于静息值。"/>
+                                </StackPanel>
+                                <StackPanel x:Name="WavePanel" Margin="0,10,0,0">
+                                    <DockPanel>
+                                        <ComboBox x:Name="WaveSelect" DockPanel.Dock="Right" Width="140" AutomationProperties.Name="波形位置"/>
+                                        <TextBlock Text="波形位置" VerticalAlignment="Center"/>
+                                    </DockPanel>
+                                    <TextBlock Text="波形由 BPM 生成，仅用于节奏示意，不能用于心电分析。" Margin="0,10,0,0"
+                                               Foreground="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="字体与颜色">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <Border Style="{StaticResource Card}" VerticalAlignment="Top">
+                        <StackPanel>
+                            <TextBlock Text="系统字体与字重" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                            <DockPanel>
+                                <ComboBox x:Name="WeightSelect" DockPanel.Dock="Right" Width="112" Margin="8,0,0,0" AutomationProperties.Name="字重"/>
+                                <ComboBox x:Name="FontSelect" AutomationProperties.Name="字体" IsTextSearchEnabled="True"
+                                          VirtualizingStackPanel.IsVirtualizing="True" ScrollViewer.CanContentScroll="True">
+                                    <ComboBox.ItemsPanel>
+                                        <ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate>
+                                    </ComboBox.ItemsPanel>
+                                </ComboBox>
+                            </DockPanel>
+                            <DockPanel Margin="0,7,0,0">
+                                <Button x:Name="BaseInk" DockPanel.Dock="Right" Width="118"/>
+                                <TextBlock Text="文字颜色" VerticalAlignment="Center"/>
+                            </DockPanel>
+                            <WrapPanel Margin="0,9,0,0">
+                                <CheckBox x:Name="StrokeToggle" Content="文字描边"/>
+                                <CheckBox x:Name="ShadowToggle" Content="文字阴影"/>
+                            </WrapPanel>
+                            <DockPanel Margin="0,7,0,0">
+                                <Button x:Name="StrokeInk" DockPanel.Dock="Right" Width="118"/>
+                                <TextBlock Text="描边颜色" VerticalAlignment="Center"/>
+                            </DockPanel>
+                            <TextBlock Foreground="{StaticResource Muted}" TextWrapping="Wrap" FontSize="12" Margin="0,14,0,0"
+                                       Text="开启区间变色后，心率数字和单位使用对应区间颜色。"/>
+                        </StackPanel>
+                    </Border>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="区间预警">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <DockPanel>
+                                <TextBox x:Name="ChangeInput" DockPanel.Dock="Right" Width="64" MaxLength="3"
+                                         Padding="5,4" TextAlignment="Center" AutomationProperties.Name="急剧变化阈值"/>
+                                <TextBlock Text="骤升 / 骤降阈值（BPM）" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            </DockPanel>
+                            <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Muted}" FontSize="12" Margin="0,6,0,0"
+                                       Text="10 秒内连续两次相对变化前 15 秒均值达到阈值才记录。冷却 30 秒。"/>
+                            <Border Height="1" Background="#EDF0F4" Margin="0,10,0,5"/>
+                            <CheckBox x:Name="ReminderToggle" Content="持续高心率时提醒休息" FontWeight="SemiBold"/>
+                            <StackPanel IsEnabled="{Binding IsChecked, ElementName=ReminderToggle}">
+                                <StackPanel Orientation="Horizontal" Margin="0,4,0,3">
+                                    <TextBlock Text="高于" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="ReminderInput" Margin="8,0" Width="56" MaxLength="3"
+                                             Padding="5,4" TextAlignment="Center" AutomationProperties.Name="持续高心率阈值"/>
+                                    <TextBlock Text="BPM" VerticalAlignment="Center"/>
+                                    <TextBlock Text="持续" Margin="18,0,0,0" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="MinutesInput" Margin="8,0" Width="56" MaxLength="4"
+                                             Padding="5,4" TextAlignment="Center" AutomationProperties.Name="提醒时长（分钟）"/>
+                                    <TextBlock Text="分钟" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <CheckBox x:Name="LinkToggle" Content="使用下方的区间高阈值"/>
+                            </StackPanel>
+                            <TextBlock x:Name="EventError" Foreground="#B32043" TextWrapping="Wrap" FontSize="12"/>
+                            <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Muted}" FontSize="12" Margin="0,3,0,0"
+                                       Text="每段连续偏高只发一次静音托盘提醒，冷却 15 分钟。仅使用手环读数，无法区分静息和运动。"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" VerticalAlignment="Top">
+                        <StackPanel>
+                            <CheckBox x:Name="ZonesToggle" Content="根据心率区间变色"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,10,0,7">
+                                <TextBlock Text="低阈值" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                <TextBox x:Name="LowInput" Width="64" MaxLength="3" TextAlignment="Center" Padding="6,5" AutomationProperties.Name="低阈值"/>
+                                <TextBlock Text="高阈值" Margin="18,0,10,0" VerticalAlignment="Center"/>
+                                <TextBox x:Name="HighInput" Width="64" MaxLength="3" TextAlignment="Center" Padding="6,5" AutomationProperties.Name="高阈值"/>
+                                <TextBlock Text="BPM" VerticalAlignment="Center" Margin="9,0,0,0"/>
+                            </StackPanel>
+                            <TextBlock x:Name="ZoneError" Foreground="#B32043" Text="请输入 1–999 内的整数，高阈值须高于低阈值。"/>
+                            <DockPanel Margin="0,7,0,0">
+                                <Button x:Name="LowInk" DockPanel.Dock="Right" Width="118"/>
+                                <TextBlock Text="低于低阈值" VerticalAlignment="Center"/>
+                            </DockPanel>
+                            <DockPanel Margin="0,7,0,0">
+                                <Button x:Name="MidInk" DockPanel.Dock="Right" Width="118"/>
+                                <TextBlock Text="两个阈值之间（含边界）" VerticalAlignment="Center"/>
+                            </DockPanel>
+                            <DockPanel Margin="0,7,0,0">
+                                <Button x:Name="HighInk" DockPanel.Dock="Right" Width="118"/>
+                                <TextBlock Text="高于高阈值" VerticalAlignment="Center"/>
+                            </DockPanel>
+                            <CheckBox x:Name="ShakeToggle" Content="超过高阈值时轻微抖动" Margin="0,16,0,4"/>
+                        </StackPanel>
+                    </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="统计">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <Border Style="{StaticResource Card}" VerticalAlignment="Top">
+                        <StackPanel>
+                            <TextBlock x:Name="StatsTitle" FontSize="15" FontWeight="SemiBold"/>
+                            <UniformGrid Columns="2" Margin="0,18">
+                                <StackPanel>
+                                    <TextBlock Text="最高心率 · Max" Foreground="{StaticResource Muted}"/>
+                                    <TextBlock x:Name="MaxReading" FontFamily="Segoe UI" FontWeight="Bold" FontSize="32"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="平均心率 · Avg" Foreground="{StaticResource Muted}"/>
+                                    <TextBlock x:Name="AvgReading" FontFamily="Segoe UI" FontWeight="Bold" FontSize="32"/>
+                                </StackPanel>
+                            </UniformGrid>
+                            <TextBlock x:Name="Samples" Margin="0,0,0,15" Foreground="{StaticResource Muted}"/>
+                            <Button x:Name="ResetStats" Content="重置统计" HorizontalAlignment="Left"/>
+                            <TextBlock Text="真实与模拟读数单独统计，退出程序后清空。重置仅影响当前模式。" TextWrapping="Wrap"
+                                       Foreground="{StaticResource Muted}" FontSize="12" Margin="0,14,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem x:Name="HistoryTab" Header="历史统计"/>
+        </TabControl>
+        <TextBlock Grid.Row="3" x:Name="Notice" TextWrapping="Wrap" Margin="0,8,0,0" Foreground="#AC2744"/>
+    </Grid>
+    </Border>
+</Window>

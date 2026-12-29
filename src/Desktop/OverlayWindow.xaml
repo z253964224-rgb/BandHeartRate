@@ -1,0 +1,30 @@
+<Window x:Class="BandHeartRate.Desktop.OverlayWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="BandHeartRate" Width="216" Height="72"
+    WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True"
+    Background="Transparent" ShowInTaskbar="False" Topmost="True"
+    ShowActivated="False" Focusable="False" WindowStartupLocation="Manual"
+    MouseLeftButtonDown="BeginDrag" MouseLeftButtonUp="EndDrag" MouseMove="MoveDrag"
+    MouseWheel="Zoom" LostMouseCapture="LostCapture">
+    <Grid>
+        <Border x:Name="EditBackdrop" Background="#36101828" CornerRadius="8" IsHitTestVisible="False"/>
+        <Viewbox Stretch="Uniform">
+            <Canvas x:Name="Stage" Background="Transparent"/>
+        </Viewbox>
+        <Grid x:Name="EditChrome">
+            <Rectangle x:Name="EditBorder" Margin="1" RadiusX="8" RadiusY="8"
+                       Stroke="#CCFFFFFF" StrokeThickness="1.5" StrokeDashArray="4 3"
+                       SnapsToDevicePixels="True" IsHitTestVisible="False"/>
+            <Border x:Name="ResizeGrip" Width="16" Height="16" Margin="0,0,2,2" Background="Transparent"
+                    HorizontalAlignment="Right" VerticalAlignment="Bottom" Cursor="SizeNWSE"
+                    ToolTip="拖动调整悬浮窗大小"
+                    MouseLeftButtonDown="BeginResize" MouseMove="MoveResize"
+                    MouseLeftButtonUp="EndResize" LostMouseCapture="LostResizeCapture">
+                <Path x:Name="GripMark" Data="M 6,13 L 13,6 M 10,13 L 13,10"
+                      Stroke="#D8FFFFFF" StrokeThickness="1.6" StrokeStartLineCap="Round"
+                      StrokeEndLineCap="Round" IsHitTestVisible="False"/>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
